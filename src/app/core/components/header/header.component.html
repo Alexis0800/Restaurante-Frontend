@@ -1,0 +1,61 @@
+<header class="header">
+  <div class="header-content">
+    <div class="logo">
+      <a routerLink="/">
+        <i class="pi pi-home"></i>
+        <span>Restaurante</span>
+      </a>
+    </div>
+    
+    <nav class="nav-menu">
+      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/menu" routerLinkActive="active">Menú</a>
+      <a routerLink="/reservas" routerLinkActive="active">Reservas</a>
+      <a routerLink="/pedidos" routerLinkActive="active">Pedidos</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="btn-icon" type="button" title="Notificaciones">
+        <i class="pi pi-bell"></i>
+      </button>
+      
+      <div class="user-menu-container">
+        <button class="btn-user" type="button" (click)="toggleUserMenu()" title="Menú de usuario">
+          <i class="pi pi-user"></i>
+          @if (authService.currentUser()) {
+            <span class="user-name">{{ authService.currentUser()?.name }}</span>
+          }
+          <i class="pi pi-angle-down"></i>
+        </button>
+
+        @if (userMenuVisible()) {
+          <div class="user-dropdown">
+            <div class="user-info">
+              <strong>{{ authService.currentUser()?.name }}</strong>
+              <span>{{ authService.currentUser()?.email }}</span>
+              <span class="user-role">{{ authService.currentUser()?.role }}</span>
+            </div>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-item" type="button" routerLink="/configuracion" (click)="toggleUserMenu()">
+              <i class="pi pi-cog"></i>
+              <span>Configuración</span>
+            </button>
+            <button class="dropdown-item logout-item" type="button" (click)="logout()">
+              <i class="pi pi-sign-out"></i>
+              <span>Cerrar Sesión</span>
+            </button>
+          </div>
+        }
+      </div>
+
+      <button class="btn-logout" type="button" (click)="logout()" title="Cerrar sesión">
+        <i class="pi pi-sign-out"></i>
+        <span>Salir</span>
+      </button>
+    </div>
+
+    <button class="menu-toggle" (click)="toggleMenu()" type="button">
+      <i class="pi pi-bars"></i>
+    </button>
+  </div>
+</header>
